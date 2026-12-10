@@ -1,89 +1,59 @@
-# Classroom & Cycle Management System
+# Frontend
 
-## Overview
-The **Classroom & Cycle Management System** is a web application designed to streamline the process of borrowing classroom keys and cycles within an institution. The system provides role-based access for students and administrators, allowing them to manage resources efficiently.
+This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.1.6.
 
-## Features
-- **User Authentication**: Users can log in as a student or admin.
-- **User Dashboard**:
-  - Search for available classroom keys or cycles.
-  - View allocated and borrowed resources.
-  - Submit borrow requests.
-- **Admin Dashboard**:
-  - Manage resource transactions.
-  - Track borrowing history and user activity.
-  - Approve or reject borrowing requests.
-- **QR Code Borrowing**:
-  - Scan QR codes to borrow and return cycles.
-- **Notifications System**:
-  - Real-time alerts for approvals, denials, and reminders.
-### Figma Link
-  ```sh
-  https://www.figma.com/design/kzvZpA1pxBfAT34u2tNxFb/ClassroomKeyAndCycleManagement?node-id=0-1&t=SvFtkMCfCCYPj0x3-1
-  ```
-## Tech Stack
-### Frontend
-- Angular.js
-- Bootstrap CSS
+## Development server
 
-### Backend
-- Spring Boot
-- Spring Security (for authentication and authorization)
-- Hibernate (ORM for database interaction)
-- PostgreSQL/MySQL (Database management)
+To start a local development server, run:
 
-## Installation
-### Prerequisites
-Ensure you have the following installed:
-- [Node.js](https://nodejs.org/)
-- [npm](https://www.npmjs.com/) or [yarn](https://yarnpkg.com/)
-- [Java 17+](https://www.oracle.com/java/technologies/javase/jdk17-archive-downloads.html)
-- [Maven](https://maven.apache.org/) or [Gradle](https://gradle.org/)
-- PostgreSQL/MySQL (for database setup)
+```bash
+ng serve
+```
 
-### Steps to Run Locally
-#### **1. Clone the repository:**
-   ```sh
-   git clone https://github.com/your-username/classroom-cycle-management.git
-   cd classroom-cycle-management
-   ```
-#### **2. Backend Setup (Spring Boot):**
-1. Navigate to the backend directory:
-   ```sh
-   cd backend
-   ```
-2. Configure the database in `application.properties`:
-   ```properties
-   spring.datasource.url=jdbc:mysql://localhost:3306/classroom_cycle_db
-   spring.datasource.username=root
-   spring.datasource.password=yourpassword
-   spring.jpa.hibernate.ddl-auto=update
-   ```
-3. Build and run the backend:
-   ```sh
-   mvn spring-boot:run
-   ```
+Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
 
-#### **3. Frontend Setup (Angular.js):**
-1. Navigate to the frontend directory:
-   ```sh
-   cd frontend
-   ```
-2. Install dependencies:
-   ```sh
-   npm install
-   ```
-3. Start the development server:
-   ```sh
-   ng serve
-   ```
-4. Open (http://localhost:4200) in your browser.
+## Code scaffolding
 
-## Contributing
-1. Fork the repository.
-2. Create a feature branch (`git checkout -b feature-branch`).
-3. Commit your changes (`git commit -m 'Add new feature'`).
-4. Push to your fork (`git push origin feature-branch`).
-5. Open a pull request.
+Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
 
+```bash
+ng generate component component-name
+```
 
+For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+
+```bash
+ng generate --help
+```
+
+## Building
+
+To build the project run:
+
+```bash
+ng build
+```
+
+This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+
+## Running unit tests
+
+To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+
+```bash
+ng test
+```
+
+## Running end-to-end tests
+
+For end-to-end (e2e) testing, run:
+
+```bash
+ng e2e
+```
+
+Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+
+## Additional Resources
+
+For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.

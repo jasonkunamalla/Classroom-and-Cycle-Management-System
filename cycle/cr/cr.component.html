@@ -1,0 +1,96 @@
+<body>
+  <app-navbar-loggedin></app-navbar-loggedin>
+  <div class="container">
+    <h2 class="title"><i class="fas fa-bell"></i> Borrow Requests</h2>
+    <p class="subtitle">Manage and track cycle and key borrow requests.</p>
+
+    <!-- Search and Filter Controls -->
+    <div class="controls d-flex">
+      <input
+        type="text"
+        class="search-input"
+        placeholder="Search by Request ID or Email..."
+        [(ngModel)]="searchQuery"
+        (ngModelChange)="applyFilters()"
+      />
+
+      <div class="sort-group d-flex flex-row">
+        <label class="align-content-center">Sort by:</label>
+        <select [(ngModel)]="sortOrder" (change)="applyFilters()" class="form-select">
+          <option value="latest">Latest First</option>
+          <option value="oldest">Oldest First</option>
+        </select>
+      </div>
+
+      <div class="filter-group d-flex">
+        <label class="align-content-center">Status:</label>
+        <select id="statusFilter" class="form-select" [(ngModel)]="selectedStatus" (change)="applyFilters()">
+          <option value="All">All</option>
+          <option value="Pending">Pending</option>
+          <option value="Approved">Approved</option>
+          <option value="Denied">Denied</option>
+          <option value="Return Requested">Return Requested</option>
+          <option value="Returned">Returned</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- No Requests Message -->
+    <div class="notification-box" *ngIf="filteredRequests.length === 0">
+      No borrow requests found.
+    </div>
+
+    <!-- Request List -->
+    <ul class="notification-list" *ngIf="filteredRequests.length > 0">
+      <li *ngFor="let request of filteredRequests" 
+          class="request-item"
+          [ngClass]="{
+            'approved': request.status === 'Approved',
+            'pending': request.status === 'Pending',
+            'denied': request.status === 'Denied',
+            'return-requested': request.status === 'Return Requested',
+            'returned': request.status === 'Returned'
+          }">
+        <div class="request-header">
+          <i class="fas" 
+             [ngClass]="request.type === 'cycle' ? 'fa-bicycle' : 'fa-key'">
+          </i>
+          <span class="request-name">
+            {{ request.type === 'cycle' ? 'Cycle' : 'Key' }} 
+            {{ request.type === 'cycle' ? request.cycleId : request.location + " " + request.keyId }}
+          </span>
+          <span class="status-badge">{{ request.status }}</span>
+        </div>
+        
+        <p class="timestamp">Requested on: {{ request.requestTime | date:'medium' }}</p>
+
+        <!-- Distinguish Incoming vs Outgoing Requests -->
+        <p class="request-direction" [ngClass]="{'outgoing': request.direction === 'outgoing', 'incoming': request.direction === 'incoming'}">
+          {{ request.direction === 'incoming' 
+              ? 'Request from ' + request.borrowerEmail 
+              : 'You requested key from: ' + (request.borrowFrom ? request.borrowFrom : "Admin") }}
+        </p>
+
+        <!-- Approve/Deny Buttons for Incoming Requests -->
+        <div class="actions" *ngIf="request.status === 'Pending' && request.direction === 'incoming'">
+          <button class="btn btn-danger" (click)="denyRequest(request.id)">
+            <i class="fas fa-times"></i> Deny
+          </button>
+          <button class="btn btn-success" (click)="approveRequest(request.id)">
+            <i class="fas fa-check"></i> Approve
+          </button>
+        </div>
+
+        <!-- Approve/Deny Return Buttons for Return Requests -->
+        <div class="actions" *ngIf="request.status === 'Return Requested' && request.direction === 'incoming'">
+          <button class="btn btn-danger" (click)="denyKeyReturn(request.id, request.keyId)">
+            <i class="fas fa-times"></i> Deny Return
+          </button>
+          <button class="btn btn-success" (click)="approveReturnKey(request.id, request.keyId)">
+            <i class="fas fa-check"></i> Approve Return
+          </button>
+        </div>
+      </li>
+    </ul>
+  </div>
+</body>
